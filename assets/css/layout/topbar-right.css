@@ -1,0 +1,32 @@
+/* Thông báo + user avatar */
+.topbar-right {
+  margin-left: auto;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--sidebar-text);
+}
+
+.icon-btn {
+  background: none; border: none; cursor: pointer; color: inherit;
+  width: 45px; height: 45px; border-radius: 60%;
+  display: grid; place-items: center; position: relative;
+}
+.icon-btn:hover { background: rgba(255, 255, 255, .14); }
+.icon-btn svg { width: 30px; height: 30px; }
+
+.badge-dot {
+  position: absolute; top: 8px; right: 9px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--danger); border: 2px solid var(--primary-dark);
+}
+
+.user { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 2px solid var(--sidebar-text);
+  display: grid; place-items: center;
+  font-weight: 700; font-size: 15px;
+}
+.user-name { font-weight: 600; font-size: 15px; }

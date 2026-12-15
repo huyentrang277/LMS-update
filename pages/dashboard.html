@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · SPEAKUP LMS</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="dashboard.html">
+    <svg class="brand-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 13 Q10 7 17 7 H48 Q55 7 55 14 V39
+                Q55 46 48 46 H31 L18 57 V46 H17
+                Q10 46 10 39 Z" fill="#FFFFFF"/>
+        <path d="M20 28 H24 L28 19 L34 36 L39 25 L43 28 H47"
+            fill="none" stroke="#24558A" stroke-width="3.5"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="brand-text">
+        <span class="brand-name">SPEAKUP</span>
+    </div>
+    </a>
+
+    <ul class="nav">
+      <li class="nav-item">
+        <a class="nav-link active" href="dashboard.html">
+          <i class="fa-solid fa-house"></i><span>Dashboard</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <span class="nav-link" tabindex="0">
+          <i class="fa-solid fa-graduation-cap"></i><span>Academic Operations</span><span class="caret"></span>
+        </span>
+        <div class="dropdown">
+          <a href="academic-operations/course-management.html">Course Management</a>
+          <a href="academic-operations/class-management.html">Class Management</a>
+          <a href="academic-operations/class-dispatch.html">Class Dispatch</a>
+          <a href="academic-operations/live-classroom.html">Live Classroom</a>
+          <a href="academic-operations/schedules.html">Schedules</a>
+          <a href="academic-operations/attendance-evaluation.html">Attendance &amp; Evaluation</a>
+          <a href="academic-operations/academic-management.html">Academic Management</a>
+        </div>
+      </li>
+
+      <li class="nav-item">
+        <span class="nav-link" tabindex="0">
+          <i class="fa-solid fa-users"></i><span>People Management</span><span class="caret"></span>
+        </span>
+        <div class="dropdown">
+          <a href="people-management/student-management.html">Student Management</a>
+          <a href="people-management/teacher-management.html">Teacher Management</a>
+          <a href="people-management/staff-departments.html">Staff &amp; Departments</a>
+        </div>
+      </li>
+
+      <li class="nav-item">
+        <span class="nav-link" tabindex="0">
+          <i class="fa-solid fa-briefcase"></i><span>Business Management</span><span class="caret"></span>
+        </span>
+        <div class="dropdown">
+          <a href="business-operations/finance-tuition.html">Finance &amp; Tuition</a>
+          <a href="business-operations/enrollment-marketing.html">Enrollment &amp; Marketing</a>
+          <a href="business-operations/reports.html">Reports</a>
+        </div>
+      </li>
+    </ul>
+
+    <div class="topbar-right">
+      <button class="icon-btn" aria-label="Thông báo">
+        <i class="fa-regular fa-bell"></i>
+        <span class="badge-dot"></span>
+      </button>
+      <div class="user">
+        <div class="avatar">A</div>
+        <span class="user-name">Admin</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <nav class="breadcrumb"><span class="here">Dashboard</span></nav>
+
+    <div class="placeholder">
+      <h2>— Main Content —</h2>
+    </div>
+  </main>
+
+</body>
+</html>

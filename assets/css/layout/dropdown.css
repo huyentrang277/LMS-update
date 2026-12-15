@@ -1,0 +1,33 @@
+/* Menu sổ xuống khi hover */
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 270px;
+  background: var(--surface);
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 12px 28px rgba(23, 59, 104, .22);
+  padding: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity .15s, transform .15s, visibility .15s;
+  z-index: 60;
+}
+.nav-item:hover > .dropdown,
+.nav-item:focus-within > .dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown a {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+.dropdown a:hover   { background: var(--primary-soft); color: var(--primary); }
+.dropdown a.current { background: var(--primary); color: var(--sidebar-text); }

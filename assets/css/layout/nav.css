@@ -1,0 +1,56 @@
+/* Các tab điều hướng */
+.nav { 
+    display: flex;
+    align-items: flex-end;
+    margin-left: 20px;
+    gap: 4px; }
+.nav-item { position: relative; }
+
+.nav-link {
+  height: var(--tab-h);
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--sidebar-text);
+  border-radius: var(--radius) var(--radius) 0 0;
+  transition: background .15s, color .15s;
+  position: relative;
+  white-space: nowrap;
+}
+.nav-item:hover > .nav-link:not(.active) { background: rgba(255, 255, 255, .14); }
+
+.caret {
+  width: 7px; height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  opacity: .7;
+}
+
+/* Tab đang active: trắng kem, chữ xanh, như tag ghi nhớ */
+.nav-link.active {
+  background: var(--cream);
+  background: var(--background); color: var(--primary);
+}
+
+/* Hai góc cong nối tab vào vùng nội dung */
+.nav-link.active::before,
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: var(--radius);
+  height: var(--radius);
+  pointer-events: none;
+}
+.nav-link.active::before {
+  left: calc(var(--radius) * -1);
+  background: radial-gradient(circle at 0 0, transparent var(--radius), var(--background) calc(var(--radius) + .5px));
+}
+.nav-link.active::after {
+  right: calc(var(--radius) * -1);
+  background: radial-gradient(circle at 100% 0, transparent var(--radius), var(--background) calc(var(--radius) + .5px));
+}

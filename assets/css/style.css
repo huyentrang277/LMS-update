@@ -1,0 +1,14 @@
+/* Thứ tự import quan trọng: base → layout → components */
+@import url("base/variables.css");
+@import url("base/reset.css");
+
+@import url("layout/topbar.css");
+@import url("layout/nav.css");
+@import url("layout/dropdown.css");
+@import url("layout/topbar-right.css");
+@import url("layout/content.css");
+
+/* @import url("components/button.css"); */
+/* @import url("components/table.css");  */
+
+@import url("pages/schedules.css");

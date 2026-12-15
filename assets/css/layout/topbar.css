@@ -1,0 +1,52 @@
+/* Thanh công cụ + logo */
+.topbar {
+  background: var(--primary-dark);
+  height: var(--header-h);
+  padding: 0 24px;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  position: relative;
+  z-index: 50;
+}
+
+/* Logo: icon + chữ cân giữa nhau theo chiều dọc */
+.brand-logo {
+  align-self: center;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  height: var(--header-h);     /* cao bằng cả thanh, nên tự cân giữa */
+  margin-right: 28px;
+  padding-bottom: 0;
+  color: var(--sidebar-text);
+}
+
+.brand-icon {
+  display: block;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  align-items: center;
+}
+
+.brand-name {
+  display: block;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1;
+  color: var(--sidebar-text);
+  align-items: baseline;
+}
+.brand {
+    align-self: center;
+    display: flex;
+
+}

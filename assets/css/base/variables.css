@@ -1,0 +1,43 @@
+:root {
+  /* Primary */
+  --primary-dark: #173B68;
+  --primary: #24558A;
+  --primary-hover: #1D4775;
+  --primary-light: #3978B8;
+  --primary-soft: #DCEAF7;
+
+  /* Layout */
+  --sidebar-bg: #173B68;
+  --sidebar-text: #FFFFFF;
+  --sidebar-muted: #B8C9DC;
+  --sidebar-active: #24558A;
+
+  /* Background */
+  --background: #EEF1F5;
+  --surface: #FFFFFF;
+  --surface-secondary: #F7F9FC;
+
+  /* Text */
+  --text-primary: #243247;
+  --text-secondary: #64748B;
+  --text-muted: #94A3B8;
+
+  /* Border */
+  --border: #E1E7EF;
+
+  /* Status */
+  --success: #27845B;
+  --warning: #D99A32;
+  --danger: #D9534F;
+  --info: #3978B8;
+
+  /* Kích thước */
+  --header-h: 90px;
+  --tab-h: 52px;
+  --radius: 14px;
+
+  /* Khoảng cách */
+  --page-pad-x: 32px;
+  --page-pad-top: 22px;
+  --page-pad-bottom: 40px;
+}

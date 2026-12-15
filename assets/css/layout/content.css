@@ -1,0 +1,22 @@
+/* Vùng nội dung trắng kem */
+.content {
+  flex: 1;
+  background: var(--background);
+  padding: var(--page-pad-top) var(--page-pad-x) var(--page-pad-bottom);
+}
+
+.breadcrumb { font-size: 14px; color: var(--text-secondary); margin-bottom: 20px; }
+.breadcrumb .sep { margin: 0 6px; }
+.breadcrumb .here { color: var(--text-primary); font-weight: 600; }
+
+/* Chữ "Main Content" tạm, xóa khi trang có nội dung thật */
+.placeholder {
+  min-height: calc(100vh - var(--header-h) - 130px);
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: var(--text-secondary);
+  gap: 10px;
+}
+.placeholder h2 { font-size: 22px; font-weight: 600; letter-spacing: .5px; }
+.placeholder p  { max-width: 560px; font-size: 14px; line-height: 1.6; }
