@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="../../assets/css/style.css">
 </head>
-<body>
+<body class="sch-page">
 
   <!-- ================= HEADER ================= -->
   <header class="topbar">
@@ -76,259 +76,100 @@
   </header>
 
   <!-- ================= NỘI DUNG ================= -->
-  <main class="content">
-    <nav class="breadcrumb">
-      Academic Operations<span class="sep">/</span><span class="here">Schedules</span>
-    </nav>
+  <main class="content sch-content">
 
-    <!-- Các radio phải nằm cùng cấp và đứng TRƯỚC phần được điều khiển -->
-    <input class="sv-radio" type="radio" name="view"  id="view-cal" checked>
-    <input class="sv-radio" type="radio" name="view"  id="view-list">
-    <input class="sv-radio" type="radio" name="range" id="range-day">
-    <input class="sv-radio" type="radio" name="range" id="range-week" checked>
-    <input class="sv-radio" type="radio" name="range" id="range-month">
-
-    <!-- ===== 1. Overview trong ngày (4 ô) ===== -->
-    <section class="overview">
-      <label class="stat-card" for="view-list">
-        <span class="stat-title">Today's classes</span>
-        <span class="stat-number">12</span>
-        <span class="stat-note">Lớp diễn ra hôm nay</span>
-        <span class="stat-arrow"><i class="fa-solid fa-arrow-right"></i></span>
-      </label>
-      <label class="stat-card is-info" for="view-list">
-        <span class="stat-title">Upcoming sessions</span>
-        <span class="stat-number">5</span>
-        <span class="stat-note">Buổi sắp bắt đầu</span>
-        <span class="stat-arrow"><i class="fa-solid fa-arrow-right"></i></span>
-      </label>
-      <label class="stat-card is-success" for="view-list">
-        <span class="stat-title">Completed sessions</span>
-        <span class="stat-number">7</span>
-        <span class="stat-note">Buổi đã hoàn thành</span>
-        <span class="stat-arrow"><i class="fa-solid fa-arrow-right"></i></span>
-      </label>
-      <label class="stat-card is-danger" for="view-list">
-        <span class="stat-title">Schedule conflicts</span>
-        <span class="stat-number">2</span>
-        <span class="stat-note">Trùng giáo viên / phòng</span>
-        <span class="stat-arrow"><i class="fa-solid fa-arrow-right"></i></span>
-      </label>
-    </section>
-
-    <!-- ===== 2. Thanh công cụ: Calendar | List + Filter ===== -->
-    <section class="toolbar">
-      <div class="segmented">
-        <label for="view-cal"><i class="fa-regular fa-calendar"></i>Calendar</label>
-        <label for="view-list"><i class="fa-solid fa-list"></i>List</label>
-      </div>
-
-      <form class="filter-bar" onsubmit="return false">
-        <i class="fa-solid fa-filter"></i>
-        <input class="field search" type="search" placeholder="Tìm lớp, khóa học, giáo viên...">
-        <select class="field">
-          <option>Tất cả khóa học</option>
-          <option>English Communication</option>
-          <option>IELTS</option>
-        </select>
-        <select class="field">
-          <option>Tất cả giáo viên</option>
-        </select>
-        <select class="field">
-          <option>Tất cả trạng thái</option>
-          <option>Sắp diễn ra</option>
-          <option>Đã hoàn thành</option>
-          <option>Trùng lịch</option>
-        </select>
-        <input class="field" type="date">
-        <button class="btn" type="reset">Xóa lọc</button>
-        <button class="btn btn-primary" type="submit">Lọc</button>
-      </form>
-    </section>
-
-    <!-- ===== 3A. CHẾ ĐỘ CALENDAR ===== -->
-    <section class="panel panel-cal">
-      <div class="cal-head">
-        <div class="cal-nav">
-          <button class="btn-icon" aria-label="Trước"><i class="fa-solid fa-chevron-left"></i></button>
-          <div class="cal-title">14/12 – 20/12/2026</div>
-          <button class="btn-icon" aria-label="Sau"><i class="fa-solid fa-chevron-right"></i></button>
-          <button class="btn">Hôm nay</button>
-        </div>
-        <div class="segmented">
-          <label for="range-day">Ngày</label>
-          <label for="range-week">Tuần</label>
-          <label for="range-month">Tháng</label>
+    <!-- Khu vực 1: topbar của trang -->
+    <!-- Khu vực 1: topbar của trang (gọn) -->
+    <div class="sch-head">
+      <div class="sch-head-left">
+        <h1 class="sch-title">Schedules</h1>
+        <div class="date-badge" title="Today">
+          <b id="badgeDay">21</b><span id="badgeMon">DEC</span>
         </div>
       </div>
 
-      <!-- Xem theo TUẦN -->
-      <div class="cal-view cal-grid cal-week">
-        <div class="cal-corner"></div>
-        <div class="cal-dayname" style="grid-column:2"><span>T2</span><b>14</b></div>
-        <div class="cal-dayname" style="grid-column:3"><span>T3</span><b>15</b></div>
-        <div class="cal-dayname today" style="grid-column:4"><span>T4</span><b>16</b></div>
-        <div class="cal-dayname" style="grid-column:5"><span>T5</span><b>17</b></div>
-        <div class="cal-dayname" style="grid-column:6"><span>T6</span><b>18</b></div>
-        <div class="cal-dayname" style="grid-column:7"><span>T7</span><b>19</b></div>
-        <div class="cal-dayname" style="grid-column:8"><span>CN</span><b>20</b></div>
-
-        <div class="cal-time" style="grid-row:2">08:00</div>
-        <div class="cal-time" style="grid-row:3">09:00</div>
-        <div class="cal-time" style="grid-row:4">10:00</div>
-        <div class="cal-time" style="grid-row:5">11:00</div>
-        <div class="cal-time" style="grid-row:6">12:00</div>
-        <div class="cal-time" style="grid-row:7">13:00</div>
-        <div class="cal-time" style="grid-row:8">14:00</div>
-        <div class="cal-time" style="grid-row:9">15:00</div>
-        <div class="cal-time" style="grid-row:10">16:00</div>
-        <div class="cal-time" style="grid-row:11">17:00</div>
-        <div class="cal-time" style="grid-row:12">18:00</div>
-        <div class="cal-time" style="grid-row:13">19:00</div>
-        <div class="cal-time" style="grid-row:14">20:00</div>
-
-        <!-- Sự kiện mẫu: grid-column = ngày (2=T2 ... 8=CN), grid-row = giờ - 6 -->
-        <div class="event" style="grid-column:2; grid-row:12"><b>ENG-A1</b><span>18:00 · Ms. Lan</span></div>
-        <div class="event is-success" style="grid-column:3; grid-row:13"><b>IELTS-05</b><span>19:00 · Mr. Nam</span></div>
-        <div class="event" style="grid-column:4; grid-row:4"><b>KIDS-02</b><span>10:00 · Ms. Hoa</span></div>
-        <div class="event is-danger" style="grid-column:4; grid-row:12"><b>ENG-B2 ⚠ trùng</b><span>18:00 · Ms. Lan</span></div>
-        <div class="event is-danger" style="grid-column:4; grid-row:12; margin-left:50%"><b>ENG-C1 ⚠</b><span>18:00 · Ms. Lan</span></div>
-        <div class="event is-warning" style="grid-column:5; grid-row:13"><b>BIZ-01</b><span>19:00 · Mr. Tuấn</span></div>
-        <div class="event" style="grid-column:7; grid-row:3"><b>ENG-A2</b><span>09:00 · Ms. Mai</span></div>
-        <div class="event" style="grid-column:8; grid-row:9"><b>KIDS-01</b><span>15:00 · Ms. Hoa</span></div>
+      <div class="sch-head-right">
+        <div class="seg">
+          <button data-range="day" title="Day" aria-label="Day"><i class="fa-solid fa-calendar-day"></i></button>
+          <button data-range="week" class="on" title="Week" aria-label="Week"><i class="fa-solid fa-calendar-week"></i></button>
+          <button data-range="month" title="Month" aria-label="Month"><i class="fa-solid fa-calendar-days"></i></button>
+        </div>
+        <div class="seg">
+          <button data-mode="calendar" class="on" title="Calendar" aria-label="Calendar"><i class="fa-regular fa-calendar"></i></button>
+          <button data-mode="list" title="List" aria-label="List"><i class="fa-solid fa-list"></i></button>
+        </div>
+        <button class="btn btn-primary" id="btnNew"><i class="fa-solid fa-plus"></i>New</button>
       </div>
+    </div>
 
-      <!-- Xem theo NGÀY -->
-      <div class="cal-view cal-grid cal-day">
-        <div class="cal-corner"></div>
-        <div class="cal-dayname today" style="grid-column:2"><span>Thứ Tư</span><b>16/12/2026</b></div>
+    <div class="sch-body">
 
-        <div class="cal-time" style="grid-row:2">08:00</div>
-        <div class="cal-time" style="grid-row:3">09:00</div>
-        <div class="cal-time" style="grid-row:4">10:00</div>
-        <div class="cal-time" style="grid-row:5">11:00</div>
-        <div class="cal-time" style="grid-row:6">12:00</div>
-        <div class="cal-time" style="grid-row:7">13:00</div>
-        <div class="cal-time" style="grid-row:8">14:00</div>
-        <div class="cal-time" style="grid-row:9">15:00</div>
-        <div class="cal-time" style="grid-row:10">16:00</div>
-        <div class="cal-time" style="grid-row:11">17:00</div>
-        <div class="cal-time" style="grid-row:12">18:00</div>
-        <div class="cal-time" style="grid-row:13">19:00</div>
-        <div class="cal-time" style="grid-row:14">20:00</div>
+      <!-- Khu vực 2: sidebar (cuộn riêng) -->
+      <aside class="sch-side">
+        <section>
+          <div class="mini-head">
+            <strong id="miniTitle"></strong>
+            <div>
+              <button id="miniPrev" aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
+              <button id="miniNext" aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+          </div>
+          <div class="mini-grid" id="miniGrid"></div>
+          <p class="mini-hint">Ctrl / ⌘ + click to select several days.
+            <button class="link-btn" id="clearSel">Clear selection</button></p>
+        </section>
 
-        <div class="event" style="grid-column:2; grid-row:4"><b>KIDS-02</b><span>10:00 – 11:00 · Ms. Hoa</span></div>
-        <div class="event is-danger" style="grid-column:2; grid-row:12"><b>ENG-B2 ⚠ trùng giáo viên</b><span>18:00 – 19:00 · Ms. Lan</span></div>
-      </div>
+        <section class="filters">
+          <div class="filters-head">
+            <h2>Filter</h2>
+            <button class="link-btn" id="resetFilters">Reset</button>
+          </div>
 
-      <!-- Xem theo THÁNG (12/2026: bắt đầu từ T2 30/11) -->
-      <div class="cal-view cal-month">
-        <div class="m-head">T2</div><div class="m-head">T3</div><div class="m-head">T4</div>
-        <div class="m-head">T5</div><div class="m-head">T6</div><div class="m-head">T7</div><div class="m-head">CN</div>
+          <label class="f-label">Search
+            <input class="f-field" id="fSearch" type="search" placeholder="Class, course, teacher, student...">
+          </label>
 
-        <div class="m-cell out"><span class="num">30</span></div>
-        <div class="m-cell"><span class="num">1</span><span class="chip">18:00 ENG-A1</span></div>
-        <div class="m-cell"><span class="num">2</span></div>
-        <div class="m-cell"><span class="num">3</span><span class="chip">19:00 IELTS-05</span></div>
-        <div class="m-cell"><span class="num">4</span></div>
-        <div class="m-cell"><span class="num">5</span><span class="chip">09:00 ENG-A2</span></div>
-        <div class="m-cell"><span class="num">6</span></div>
+          <details class="fgroup" open>
+            <summary>Course <span class="cnt" id="gCourseCount"></span></summary>
+            <div class="opts" id="gCourse"></div>
+          </details>
+          <details class="fgroup" open>
+            <summary>Teachers <span class="cnt" id="gTeacherCount"></span></summary>
+            <div class="opts" id="gTeacher"></div>
+          </details>
+          <details class="fgroup">
+            <summary>Students <span class="cnt" id="gStudentCount"></span></summary>
+            <div class="opts" id="gStudent"></div>
+          </details>
+          <details class="fgroup">
+            <summary>Status <span class="cnt" id="gStatusCount"></span></summary>
+            <div class="opts" id="gStatus"></div>
+          </details>
 
-        <div class="m-cell"><span class="num">7</span><span class="chip">18:00 ENG-A1</span></div>
-        <div class="m-cell"><span class="num">8</span></div>
-        <div class="m-cell"><span class="num">9</span><span class="chip">10:00 KIDS-02</span></div>
-        <div class="m-cell"><span class="num">10</span><span class="chip">19:00 IELTS-05</span></div>
-        <div class="m-cell"><span class="num">11</span></div>
-        <div class="m-cell"><span class="num">12</span><span class="chip">09:00 ENG-A2</span></div>
-        <div class="m-cell"><span class="num">13</span></div>
+          <label class="check"><input type="checkbox" id="fHolidays" checked> Holidays</label>
 
-        <div class="m-cell"><span class="num">14</span><span class="chip">18:00 ENG-A1</span></div>
-        <div class="m-cell"><span class="num">15</span><span class="chip is-success">19:00 IELTS-05</span></div>
-        <div class="m-cell today"><span class="num">16</span><span class="chip">10:00 KIDS-02</span><span class="chip is-danger">18:00 ENG-B2</span><span class="chip more">+1 lớp</span></div>
-        <div class="m-cell"><span class="num">17</span><span class="chip">19:00 BIZ-01</span></div>
-        <div class="m-cell"><span class="num">18</span></div>
-        <div class="m-cell"><span class="num">19</span><span class="chip">09:00 ENG-A2</span></div>
-        <div class="m-cell"><span class="num">20</span><span class="chip">15:00 KIDS-01</span></div>
+          <p class="filter-note" id="filterNote"></p>
+        </section>
+      </aside>
 
-        <div class="m-cell"><span class="num">21</span><span class="chip">18:00 ENG-A1</span></div>
-        <div class="m-cell"><span class="num">22</span></div>
-        <div class="m-cell"><span class="num">23</span><span class="chip">10:00 KIDS-02</span></div>
-        <div class="m-cell"><span class="num">24</span><span class="chip">19:00 IELTS-05</span></div>
-        <div class="m-cell"><span class="num">25</span></div>
-        <div class="m-cell"><span class="num">26</span><span class="chip">09:00 ENG-A2</span></div>
-        <div class="m-cell"><span class="num">27</span></div>
+      <!-- Khu vực 3: nội dung (cuộn riêng) -->
+      <section class="sch-main">
+        <div class="main-bar">
+          <div class="nav-group">
+            <button class="icon-sq" id="prev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="icon-sq" id="next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+            <h2 id="rangeTitle"></h2>
+          </div>
+          <button class="btn" id="goToday">Today</button>
+        </div>
+        <div id="view"></div>
+      </section>
 
-        <div class="m-cell"><span class="num">28</span><span class="chip">18:00 ENG-A1</span></div>
-        <div class="m-cell"><span class="num">29</span></div>
-        <div class="m-cell"><span class="num">30</span><span class="chip">10:00 KIDS-02</span></div>
-        <div class="m-cell"><span class="num">31</span><span class="chip">19:00 IELTS-05</span></div>
-        <div class="m-cell out"><span class="num">1</span></div>
-        <div class="m-cell out"><span class="num">2</span></div>
-        <div class="m-cell out"><span class="num">3</span></div>
-      </div>
-    </section>
-
-    <!-- ===== 3B. CHẾ ĐỘ LIST ===== -->
-    <section class="panel panel-list">
-      <div class="table-wrap">
-        <table class="table">
-          <thead>
-            <tr>
-              <th>Mã lớp</th>
-              <th>Khóa học</th>
-              <th>Giáo viên</th>
-              <th>Ngày</th>
-              <th>Giờ học</th>
-              <th>Phòng / Link</th>
-              <th>Trạng thái</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><b>KIDS-02</b></td><td>English for Kids</td><td>Ms. Hoa</td>
-              <td>16/12/2026</td><td>10:00 – 11:00</td><td>Online · Room 01</td>
-              <td><span class="badge is-success">Hoàn thành</span></td>
-              <td class="actions"><a href="#"><i class="fa-regular fa-eye"></i></a><a href="#"><i class="fa-regular fa-pen-to-square"></i></a></td>
-            </tr>
-            <tr>
-              <td><b>ENG-B2</b></td><td>English Communication</td><td>Ms. Lan</td>
-              <td>16/12/2026</td><td>18:00 – 19:00</td><td>Online · Room 03</td>
-              <td><span class="badge is-danger">Trùng lịch</span></td>
-              <td class="actions"><a href="#"><i class="fa-regular fa-eye"></i></a><a href="#"><i class="fa-regular fa-pen-to-square"></i></a></td>
-            </tr>
-            <tr>
-              <td><b>ENG-C1</b></td><td>English Communication</td><td>Ms. Lan</td>
-              <td>16/12/2026</td><td>18:00 – 19:00</td><td>Online · Room 04</td>
-              <td><span class="badge is-danger">Trùng lịch</span></td>
-              <td class="actions"><a href="#"><i class="fa-regular fa-eye"></i></a><a href="#"><i class="fa-regular fa-pen-to-square"></i></a></td>
-            </tr>
-            <tr>
-              <td><b>BIZ-01</b></td><td>Business English</td><td>Mr. Tuấn</td>
-              <td>17/12/2026</td><td>19:00 – 20:00</td><td>Online · Room 02</td>
-              <td><span class="badge is-info">Sắp diễn ra</span></td>
-              <td class="actions"><a href="#"><i class="fa-regular fa-eye"></i></a><a href="#"><i class="fa-regular fa-pen-to-square"></i></a></td>
-            </tr>
-            <tr>
-              <td><b>ENG-A2</b></td><td>English Communication</td><td>Ms. Mai</td>
-              <td>19/12/2026</td><td>09:00 – 10:00</td><td>Online · Room 01</td>
-              <td><span class="badge is-info">Sắp diễn ra</span></td>
-              <td class="actions"><a href="#"><i class="fa-regular fa-eye"></i></a><a href="#"><i class="fa-regular fa-pen-to-square"></i></a></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <nav class="pagination" aria-label="Phân trang">
-        <a href="#" aria-label="Trước"><i class="fa-solid fa-chevron-left"></i></a>
-        <a href="#" class="current">1</a>
-        <a href="#">2</a>
-        <span>…</span>
-        <a href="#">5</a>
-        <a href="#" aria-label="Sau"><i class="fa-solid fa-chevron-right"></i></a>
-      </nav>
-    </section>
-
+    </div>
   </main>
+
+  <!-- Thứ tự quan trọng: data trước, xử lý sau -->
+  <script src="../../assets/js/schedules-data.js"></script>
+  <script src="../../assets/js/schedules.js"></script>
 </body>
 </html>
