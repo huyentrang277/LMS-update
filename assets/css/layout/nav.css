@@ -12,7 +12,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 15px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--sidebar-text);
   border-radius: var(--radius) var(--radius) 0 0;

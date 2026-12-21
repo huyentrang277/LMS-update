@@ -11,16 +11,71 @@
 
   <header class="topbar">
     <a class="brand" href="dashboard.html">
-    <svg class="brand-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-        <path d="M10 13 Q10 7 17 7 H48 Q55 7 55 14 V39
-                Q55 46 48 46 H31 L18 57 V46 H17
-                Q10 46 10 39 Z" fill="#FFFFFF"/>
-        <path d="M20 28 H24 L28 19 L34 36 L39 25 L43 28 H47"
-            fill="none" stroke="#24558A" stroke-width="3.5"
-            stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    <div class="brand-text">
-        <span class="brand-name">SPEAKUP</span>
+    <div class="speakup-logo">
+        <svg viewBox="0 0 900 220"
+            xmlns="http://www.w3.org/2000/svg"
+            class="logo-svg">
+
+            <!-- Speaking person -->
+            <g fill="#FFFFFF">
+
+                <!-- Hair and face -->
+                <path d="
+                    M35 112
+                    C20 75 42 35 85 16
+                    C120 0 157 8 177 0
+                    C185 31 174 57 147 75
+                    L130 84
+                    L120 112
+                    C107 91 88 92 77 106
+                    C65 119 69 139 84 151
+                    L55 184
+                    L92 196
+                    L111 163
+                    C133 178 157 171 169 151
+                    C148 149 143 138 154 128
+                    L177 115
+                    C184 111 180 104 171 99
+                    L165 74
+                    L148 44
+                    L119 67
+                    L105 99
+                    C83 84 57 91 35 112
+                    Z"/>
+
+                <!-- Neck and shoulder -->
+                <path d="
+                    M65 180
+                    L91 193
+                    L105 211
+                    L15 211
+                    C24 194 42 183 65 180
+                    Z"/>
+            </g>
+
+            <!-- Sound waves -->
+            <g fill="none"
+              stroke="#FFFFFF"
+              stroke-width="10"
+              stroke-linecap="round">
+
+                <path d="M190 105 Q220 130 190 155"/>
+                <path d="M218 88 Q258 130 218 172"/>
+                <path d="M247 70 Q300 130 247 190"/>
+
+            </g>
+
+            <!-- Brand name -->
+            <text x="300" y="158"
+                  fill="#FFFFFF"
+                  font-family="Arial, Helvetica, sans-serif"
+                  font-size="100"
+                  font-weight="800"
+                  letter-spacing="5">
+                SPEAKUP
+            </text>
+
+        </svg>
     </div>
     </a>
 
@@ -76,7 +131,6 @@
       </button>
       <div class="user">
         <div class="avatar">A</div>
-        <span class="user-name">Admin</span>
       </div>
     </div>
   </header>
