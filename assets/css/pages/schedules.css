@@ -317,3 +317,9 @@ body.sch-page { height: 100vh; overflow: hidden; }
 .opt { display: flex; align-items: center; gap: 8px; padding: 5px 0; font-size: 14px; color: var(--text-primary); cursor: pointer; }
 .opt-all { padding-bottom: 7px; margin-bottom: 3px; border-bottom: 1px dashed var(--border); font-weight: 600; }
 .opt .dot { margin-right: 0; }
+/* Cụm icon chế độ xem nằm ở thanh điều hướng của lịch */
+.main-tools { display: flex; align-items: center; gap: 10px; }
+
+/* Ô ngày là nút bấm (về hôm nay) */
+button.date-badge { padding: 0; font: inherit; cursor: pointer; }
+button.date-badge:hover { box-shadow: 0 0 0 3px var(--primary-soft); }

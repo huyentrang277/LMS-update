@@ -139,26 +139,16 @@
   <!-- ================= NỘI DUNG ================= -->
   <main class="content sch-content">
 
-    <!-- Khu vực 1: topbar của trang -->
     <!-- Khu vực 1: topbar của trang (gọn) -->
     <div class="sch-head">
       <div class="sch-head-left">
         <h1 class="sch-title">Schedules</h1>
-        <div class="date-badge" title="Today">
+        <button class="date-badge" id="goToday" title="Về hôm nay" type="button">
           <b id="badgeDay">21</b><span id="badgeMon">DEC</span>
-        </div>
+        </button>
       </div>
 
       <div class="sch-head-right">
-        <div class="seg">
-          <button data-range="day" title="Day" aria-label="Day"><i class="fa-solid fa-calendar-day"></i></button>
-          <button data-range="week" class="on" title="Week" aria-label="Week"><i class="fa-solid fa-calendar-week"></i></button>
-          <button data-range="month" title="Month" aria-label="Month"><i class="fa-solid fa-calendar-days"></i></button>
-        </div>
-        <div class="seg">
-          <button data-mode="calendar" class="on" title="Calendar" aria-label="Calendar"><i class="fa-regular fa-calendar"></i></button>
-          <button data-mode="list" title="List" aria-label="List"><i class="fa-solid fa-list"></i></button>
-        </div>
         <button class="btn btn-primary" id="btnNew"><i class="fa-solid fa-plus"></i>New</button>
       </div>
     </div>
@@ -221,7 +211,18 @@
             <button class="icon-sq" id="next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
             <h2 id="rangeTitle"></h2>
           </div>
-          <button class="btn" id="goToday">Today</button>
+
+          <div class="main-tools">
+            <div class="seg">
+              <button data-range="day" title="Day" aria-label="Day"><i class="fa-solid fa-calendar-day"></i></button>
+              <button data-range="week" class="on" title="Week" aria-label="Week"><i class="fa-solid fa-calendar-week"></i></button>
+              <button data-range="month" title="Month" aria-label="Month"><i class="fa-solid fa-calendar-days"></i></button>
+            </div>
+            <div class="seg">
+              <button data-mode="calendar" class="on" title="Calendar" aria-label="Calendar"><i class="fa-regular fa-calendar"></i></button>
+              <button data-mode="list" title="List" aria-label="List"><i class="fa-solid fa-list"></i></button>
+            </div>
+          </div>
         </div>
         <div id="view"></div>
       </section>
